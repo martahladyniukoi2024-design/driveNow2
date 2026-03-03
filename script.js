@@ -1,6 +1,5 @@
 // script.js
 
-// Простий код без складних функцій
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Скрипт завантажено!');
     
@@ -51,17 +50,27 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     ];
     
-    // Оновлюємо кількість авто
+    // Оновлюємо кількість авто відповідно до бронювань
     cars[0].count = 1; // Toyota Camry
     cars[1].count = 4; // VW Golf
     
-    // Знаходимо елементи
+    // Отримуємо елементи
     const carsGrid = document.querySelector('.cars-grid');
     const bookingsList = document.querySelector('.bookings-list');
     const filterBar = document.querySelector('.filter-bar');
     
-    console.log('carsGrid:', carsGrid);
-    console.log('bookingsList:', bookingsList);
+    // Функція для отримання URL зображення
+    function getCarImageUrl(carName) {
+        const images = {
+            'Toyota Camry': 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=80',
+            'Volkswagen Golf': 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&q=80',
+            'BMW 5 Series': 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80',
+            'Tesla Model 3': 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600&q=80',
+            'Skoda Octavia': 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80',
+            'Ford Focus': 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=80'
+        };
+        return images[carName] || 'https://via.placeholder.com/600x400?text=' + carName.replace(/ /g, '+');
+    }
     
     // Функція для показу форми бронювання
     window.showBookingForm = function(carId) {
@@ -92,6 +101,10 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!phone) return;
         
         const days = parseInt(prompt('Кількість днів оренди:', '1')) || 1;
+        if (days < 1) {
+            alert('Кількість днів має бути більше 0');
+            return;
+        }
         
         // Створюємо бронювання
         const total = car.price * days;
@@ -127,10 +140,9 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (!confirm('Ви впевнені, що хочете скасувати бронювання?')) return;
         
-        const index = bookings.findIndex(b => b.id === bookingId);
-        if (index === -1) return;
+        const booking = bookings.find(b => b.id === bookingId);
+        if (!booking) return;
         
-        const booking = bookings[index];
         const car = cars.find(c => c.id === booking.carId);
         
         if (car && booking.status !== 'Скасовано') {
@@ -160,7 +172,10 @@ document.addEventListener('DOMContentLoaded', function() {
         
         carsGrid.innerHTML = '';
         
-        cars.forEach(car => {
+        let i = 0;
+        while (i < cars.length) {
+            const car = cars[i];
+            
             const card = document.createElement('article');
             card.className = 'car-card';
             card.dataset.carId = car.id;
@@ -170,7 +185,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             card.innerHTML = `
                 <div class="car-img-wrap">
-                    <img src="${car.name.toLowerCase().replace(/\s+/g, '')}.webp" alt="${car.name}" onerror="this.src='https://via.placeholder.com/600x400?text=${car.name}'">
+                    <img src="${getCarImageUrl(car.name)}" alt="${car.name}">
                     <span class="car-badge ${badgeClass}">${badgeText}</span>
                 </div>
                 <div class="car-info">
@@ -189,7 +204,8 @@ document.addEventListener('DOMContentLoaded', function() {
             `;
             
             carsGrid.appendChild(card);
-        });
+            i++;
+        }
     }
     
     // Оновлення списку бронювань
@@ -198,7 +214,10 @@ document.addEventListener('DOMContentLoaded', function() {
         
         bookingsList.innerHTML = '';
         
-        bookings.forEach(booking => {
+        let i = 0;
+        while (i < bookings.length) {
+            const booking = bookings[i];
+            
             const card = document.createElement('div');
             card.className = 'booking-card';
             
@@ -241,7 +260,8 @@ document.addEventListener('DOMContentLoaded', function() {
             `;
             
             bookingsList.appendChild(card);
-        });
+            i++;
+        }
     }
     
     // Налаштування фільтрів
@@ -254,44 +274,63 @@ document.addEventListener('DOMContentLoaded', function() {
                 this.classList.add('active');
                 
                 const filter = this.textContent.trim();
-                let filteredCars = cars;
                 
-                if (filter === 'Автомат') {
-                    filteredCars = cars.filter(c => c.transmission === 'Автоматична');
+                if (filter === 'Всі класи') {
+                    updateCarsDisplay();
+                } else if (filter === 'Автомат') {
+                    const filteredCars = cars.filter(c => c.transmission === 'Автоматична');
+                    displayFilteredCars(filteredCars);
                 } else if (filter === 'Механіка') {
-                    filteredCars = cars.filter(c => c.transmission === 'Механічна');
+                    const filteredCars = cars.filter(c => c.transmission === 'Механічна');
+                    displayFilteredCars(filteredCars);
                 } else if (filter === 'Електро') {
-                    filteredCars = cars.filter(c => c.transmission === 'Електро');
+                    const filteredCars = cars.filter(c => c.transmission === 'Електро');
+                    displayFilteredCars(filteredCars);
                 }
-                
-                // Тимчасово оновлюємо відображення
-                carsGrid.innerHTML = '';
-                filteredCars.forEach(car => {
-                    const card = document.createElement('article');
-                    card.className = 'car-card';
-                    card.innerHTML = `
-                        <div class="car-img-wrap">
-                            <img src="${car.name.toLowerCase().replace(/\s+/g, '')}.webp" alt="${car.name}" onerror="this.src='https://via.placeholder.com/600x400?text=${car.name}'">
-                            <span class="car-badge ${car.count === 1 ? 'low' : ''}">${car.count === 1 ? 'Останній!' : car.count + ' авто'}</span>
-                        </div>
-                        <div class="car-info">
-                            <h3 class="car-model">${car.name}</h3>
-                            <div class="car-specs">
-                                <span class="car-spec">⚙️ ${car.transmission}</span>
-                                <span class="car-spec">🏷️ ${car.class}</span>
-                            </div>
-                            <div class="car-footer">
-                                <div class="car-price">${car.price.toLocaleString()} грн <small>/ добу</small></div>
-                                <button class="btn-book" onclick="showBookingForm(${car.id})" ${car.count === 0 ? 'disabled' : ''}>
-                                    ${car.count === 0 ? 'Немає' : 'Забронювати'}
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                    carsGrid.appendChild(card);
-                });
             });
         });
+    }
+    
+    // Функція для відображення відфільтрованих авто
+    function displayFilteredCars(filteredCars) {
+        if (!carsGrid) return;
+        
+        carsGrid.innerHTML = '';
+        
+        let i = 0;
+        while (i < filteredCars.length) {
+            const car = filteredCars[i];
+            
+            const card = document.createElement('article');
+            card.className = 'car-card';
+            card.dataset.carId = car.id;
+            
+            const badgeClass = car.count === 1 ? 'low' : '';
+            const badgeText = car.count === 1 ? 'Останній!' : car.count + ' авто';
+            
+            card.innerHTML = `
+                <div class="car-img-wrap">
+                    <img src="${getCarImageUrl(car.name)}" alt="${car.name}">
+                    <span class="car-badge ${badgeClass}">${badgeText}</span>
+                </div>
+                <div class="car-info">
+                    <h3 class="car-model">${car.name}</h3>
+                    <div class="car-specs">
+                        <span class="car-spec">⚙️ ${car.transmission}</span>
+                        <span class="car-spec">🏷️ ${car.class}</span>
+                    </div>
+                    <div class="car-footer">
+                        <div class="car-price">${car.price.toLocaleString()} грн <small>/ добу</small></div>
+                        <button class="btn-book" onclick="showBookingForm(${car.id})" ${car.count === 0 ? 'disabled' : ''}>
+                            ${car.count === 0 ? 'Немає' : 'Забронювати'}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            carsGrid.appendChild(card);
+            i++;
+        }
     }
     
     // Додаємо стилі
@@ -319,6 +358,13 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         .btn-confirm-booking:hover {
             background: #218838 !important;
+        }
+        .booking-card {
+            transition: all 0.3s ease;
+        }
+        .booking-card:hover {
+            transform: translateX(5px);
+            border-color: #e8382f;
         }
     `;
     document.head.appendChild(style);
