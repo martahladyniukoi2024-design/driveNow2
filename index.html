@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveNow — Оренда Автомобілів</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="logo">Drive<span>NOW</span></div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="active">Головна</a></li>
+          <li><a href="#cars">Автомобілі</a></li>
+          <li><a href="#bookings">Мої бронювання</a></li>
+          <li><a href="#about">Про нас</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Преміум оренда авто в Україні</span>
+          <h1>Свобода<br/>На <em>Колесах</em></h1>
+          <p>Більше 50 автомобілів на вибір — від економ до бізнес-класу. Оренда від 1 дня без прихованих платежів.</p>
+          <div class="hero-btns">
+            <a href="#cars" class="btn btn-primary">Переглянути авто →</a>
+            <a href="#about" class="btn btn-outline">Дізнатись більше</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cars">
+      <div class="section-inner">
+        <p class="section-label">Наш автопарк</p>
+        <h2 class="section-title">Оберіть <span>авто</span></h2>
+        <div class="divider"></div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active">Всі класи</button>
+          <button class="filter-btn">Автомат</button>
+          <button class="filter-btn">Механіка</button>
+          <button class="filter-btn">Електро</button>
+        </div>
+
+        <!-- Автомобілі будуть згенеровані JavaScript -->
+        <div class="cars-grid"></div>
+      </div>
+    </section>
+
+    <section id="bookings">
+      <div class="section-inner">
+        <p class="section-label">Ваші замовлення</p>
+        <h2 class="section-title">Мої <span>бронювання</span></h2>
+        <div class="divider"></div>
+        
+        <!-- Список бронювань -->
+        <div class="bookings-list">
+          <div class="booking-card">
+            <div>
+              <div class="booking-model">Toyota Camry</div>
+              <div class="booking-dates">📅 12 бер — 15 бер · 3 доби</div>
+            </div>
+            <div>
+              <div class="booking-total">3 600 грн</div>
+              <span class="booking-status">Підтверджено</span>
+            </div>
+          </div>
+
+          <div class="booking-card">
+            <div>
+              <div class="booking-model">Tesla Model 3</div>
+              <div class="booking-dates">📅 25 лют — 27 лют · 2 доби</div>
+            </div>
+            <div>
+              <div class="booking-total">3 600 грн</div>
+              <span class="booking-status">Підтверджено</span>
+            </div>
+          </div>
+
+          <div class="booking-card">
+            <div>
+              <div class="booking-model">BMW 5 Series</div>
+              <div class="booking-dates">📅 01 бер — 04 бер · 3 доби</div>
+            </div>
+            <div>
+              <div class="booking-total">6 600 грн</div>
+              <span class="booking-status">Підтверджено</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-inner">
+        <p class="section-label">Знайомтесь</p>
+        <h2 class="section-title">Про <span>нас</span></h2>
+        <div class="divider"></div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>DriveNow — провідна платформа для оренди автомобілів в Україні, заснована у 2020 році. Ми віримо, що комфортна подорож — це право кожного, а не привілей.</p>
+            <p>Наш автопарк регулярно оновлюється: ми пропонуємо автомобілі від перевірених виробників — Volkswagen, Toyota, BMW, Tesla та інших. Кожен автомобіль проходить технічну перевірку перед видачею клієнту.</p>
+            <p>За 6 років роботи ми обслужили понад 25 000 клієнтів та налічуємо 12 представництв по всій Україні.</p>
+
+            <h3 class="features-heading">Наші переваги</h3>
+            <ul class="features-list">
+              <li class="feature-item">
+                <div class="feature-icon">🔑</div>
+                <div class="feature-body">
+                  <strong>Безлімітний пробіг</strong>
+                  <span>Жодних обмежень по кілометражу в більшості тарифів</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <div class="feature-body">
+                  <strong>Повне страхування КАСКО</strong>
+                  <span>Ваша безпека — наш пріоритет на будь-якій дорозі</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon">🕐</div>
+                <div class="feature-body">
+                  <strong>Підтримка 24/7</strong>
+                  <span>Ми завжди на зв'язку, якщо трапиться непередбачене</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon">📱</div>
+                <div class="feature-body">
+                  <strong>Онлайн бронювання</strong>
+                  <span>Оформіть оренду за кілька хвилин без черг і паперів</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon">🚗</div>
+                <div class="feature-body">
+                  <strong>Доставка авто</strong>
+                  <span>Привеземо автомобіль прямо до вашої адреси</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <aside>
+            <div class="contact-box">
+              <h3>Контакти</h3>
+              <address>
+                <div class="contact-item">
+                  <span class="contact-icon">📍</span>
+                  <div>
+                    <span class="contact-meta">Адреса</span>
+                    вул. Степана Бандери, 22, Львів
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <span class="contact-icon">📞</span>
+                  <div>
+                    <span class="contact-meta">Телефон</span>
+                    +38 (044) 123-45-67
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <span class="contact-icon">✉️</span>
+                  <div>
+                    <span class="contact-meta">Email</span>
+                    info@drivenow.ua
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <span class="contact-icon">🕒</span>
+                  <div>
+                    <span class="contact-meta">Режим роботи</span>
+                    Понеділок — Неділя: 08:00–21:00
+                  </div>
+                </div>
+              </address>
+              <div class="map-box" style="padding:0;overflow:hidden;border-radius:8px;height:210px;">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2573.258!2d24.02087!3d49.84254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add7cd28be91d%3A0x63b283e22c2d7e3d!2z0LLRg9C7LiDQodGC0LXQv9Cw0L3QsCDQkdCw0L3QtNC10YDQuCwgMjIsINCb9CB2drCyLCDQm9GM0LLRltCyLCA3OTAwMA!5e0!3m2!1suk!2sua!4v1700000000000"
+                  width="100%" height="210" style="border:0;display:block;filter:grayscale(20%);" allowfullscreen="" loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL Toyota Camry -->
+  <div id="camry-detail" class="car-detail-overlay">
+    <div class="car-detail-modal">
+      <a href="#cars" class="modal-close" title="Закрити">✕</a>
+      <div class="modal-img-wrap">
+        <img src="toyota.webp" alt="Toyota Camry" />
+        <div class="modal-img-badges">
+          <span class="modal-badge-avail">✅ В наявності · 3 авто</span>
+          <span class="modal-badge-class">Бізнес-клас</span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-header">
+          <div>
+            <span class="modal-eyebrow">Седан · Автоматична КПП</span>
+            <h2 class="modal-title">Toyota Camry</h2>
+            <p class="modal-sub">Офіційна XSE · 2024 рік</p>
+          </div>
+          <div class="modal-price-block">
+            <div class="modal-price">1 200 грн</div>
+            <div class="modal-price-unit">/ добу</div>
+          </div>
+        </div>
+        <p class="modal-desc">
+          Toyota Camry — еталон бізнес-седана, що поєднує елегантний дизайн,
+          передові технології та перевірену японську надійність.
+        </p>
+        <div class="modal-specs-grid">
+          <div class="modal-spec">
+            <span class="spec-icon">⚙️</span>
+            <strong>2.5L Dynamic Force</strong>
+            <span>Двигун</span>
+          </div>
+          <div class="modal-spec">
+            <span class="spec-icon">⚡</span>
+            <strong>218 к.с.</strong>
+            <span>Потужність</span>
+          </div>
+          <div class="modal-spec">
+            <span class="spec-icon">🔄</span>
+            <strong>8-ст. Автомат</strong>
+            <span>Коробка</span>
+          </div>
+          <div class="modal-spec">
+            <span class="spec-icon">🚀</span>
+            <strong>8.3 сек</strong>
+            <span>0–100 км/год</span>
+          </div>
+          <div class="modal-spec">
+            <span class="spec-icon">🛣️</span>
+            <strong>180 км/год</strong>
+            <span>Макс. швидкість</span>
+          </div>
+          <div class="modal-spec">
+            <span class="spec-icon">⛽</span>
+            <strong>7.2 л/100 км</strong>
+            <span>Витрата</span>
+          </div>
+        </div>
+        <div class="modal-features">
+          <div class="modal-feat">🛡️ Повне КАСКО</div>
+          <div class="modal-feat">🔑 Безлімітний пробіг</div>
+          <div class="modal-feat">📍 Доставка</div>
+          <div class="modal-feat">❄️ Клімат</div>
+          <div class="modal-feat">📷 Камера</div>
+          <div class="modal-feat">🅿️ Парктронік</div>
+        </div>
+        <div class="modal-actions">
+          <a href="#about" class="btn btn-primary" style="flex:1;justify-content:center;text-decoration:none;">
+            🔑 Забронювати зараз
+          </a>
+          <a href="#cars" class="btn btn-outline" style="text-decoration:none;">Назад</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Drive<span>NOW</span></div>
+      <div class="footer-contacts">
+        <div class="footer-contact">
+          <strong>Адреса</strong>
+          вул. Степана Бандери, 22, Львів
+        </div>
+        <div class="footer-contact">
+          <strong>Телефон</strong>
+          +38 (044) 123-45-67
+        </div>
+        <div class="footer-contact">
+          <strong>Email</strong>
+          info@drivenow.ua
+        </div>
+        <div class="footer-contact">
+          <strong>Графік роботи</strong>
+          09:00–21:00
+        </div>
+      </div>
+    </div>
+    <div class="footer-copy">© 2024 DriveNow. Всі права захищено.</div>
+  </footer>
+
+  <!-- Підключення JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
