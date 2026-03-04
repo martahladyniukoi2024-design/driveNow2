@@ -66,8 +66,8 @@ document.addEventListener('DOMContentLoaded', function() {
             'Volkswagen Golf': 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&q=80',
             'BMW 5 Series': 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80',
             'Tesla Model 3': 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600&q=80',
-            'Skoda Octavia': 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80',
-            'Ford Focus': 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=80'
+            'Skoda Octavia': 'C:\\Users\\Admin\\Downloads\\лаб1_веб\\skoda.webp',
+            'Ford Focus': 'C:\\Users\\Admin\\Downloads\\лаб1_веб\\ford.webp'
         };
         return images[carName] || 'https://via.placeholder.com/600x400?text=' + carName.replace(/ /g, '+');
     }
